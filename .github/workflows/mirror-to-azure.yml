@@ -1,0 +1,28 @@
+name: Mirror to Azure Repos
+
+on:
+  push:
+    branches: ['**']
+    tags: ['**']
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout mirror
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Fetch all refs and tags
+        run: |
+          git fetch --all --tags --prune
+
+      - name: Push mirror to Azure Repos
+        env:
+          AZURE_REPO_URL: ${{ secrets.AZURE_REPO_URL }}
+          AZURE_PAT: ${{ secrets.AZURE_PAT }}
+        run: |
+          AUTH_URL=$(echo "$AZURE_REPO_URL" | sed -e "s|https://|https://x-access-token:${AZURE_PAT}@|")
+          git remote add azure "$AUTH_URL"
+          git push --mirror --prune azure

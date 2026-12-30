@@ -1,0 +1,39 @@
+name: Mirror to Bitbucket
+
+on:
+  push:
+    branches: ['*']
+    tags: ['*']
+  delete:
+  workflow_dispatch:
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          lfs: true
+          submodules: false
+
+      - name: Push to Bitbucket
+        env:
+          BB_USERNAME: ${{ secrets.BB_USERNAME }}
+          BB_TOKEN: ${{ secrets.BB_TOKEN }}
+          BB_REPO_URL: ${{ secrets.BB_REPO_URL }}
+        run: |
+          git config --global credential.helper store
+          printf "https://%s:%s@bitbucket.org\n" "$BB_USERNAME" "$BB_TOKEN" > ~/.git-credentials
+
+          git remote add bitbucket "https://${BB_REPO_URL}"
+
+          # Если используете Git LFS, пушим LFS-объекты
+          if [ -f .gitattributes ] && grep -q "filter=lfs" .gitattributes; then
+            git lfs push --all bitbucket
+          fi
+
+          # Пушим только локальные ветки и теги
+          git push bitbucket "refs/heads/*:refs/heads/*" --force
+          git push bitbucket "refs/tags/*:refs/tags/*" --force
