@@ -1,3 +1,3 @@
 @echo off
-cppcheck.exe --version
-pause
+%~dp0cppcheck.exe --version
+exit /b 0

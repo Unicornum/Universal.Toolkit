@@ -1,3 +1,4 @@
 @echo off
-doxygen.exe -v
-pause
+<nul set /p="Doxygen " 
+%~dp0doxygen.exe -version
+exit /b 0
