@@ -1,0 +1,34 @@
+#titlearea {
+  width: 100%;
+}
+
+  #titlearea table {
+    width: 100%;
+    display: table;
+  }
+
+  #titlearea tbody {
+    width: 100%;
+    display: table-row-group;
+  }
+
+  #titlearea tr {
+    width: 100%;
+    display: flex;
+    align-items: center;
+  }
+
+#projectlogo {
+  flex: 0 0 auto;
+}
+
+#projectalign {
+  flex: 1 1 auto;
+  width: auto !important;
+}
+
+#titlearea tr > td:last-child {
+  flex: 0 0 auto;
+  margin-left: auto;
+  padding-right: 16px;
+}
