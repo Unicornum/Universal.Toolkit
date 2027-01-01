@@ -1,3 +1,14 @@
+.contents table:not(.memberdecls):not(.mlabels):not(.fieldtable):not(.memname),
+.contents table:not(.memberdecls):not(.mlabels):not(.fieldtable):not(.memname) tbody {
+  display: revert;
+  max-width: 100%;
+}
+
+.contents img {
+  max-width: 250px;
+  overflow: clip;
+}
+
 #titlearea {
   width: 100%;
 }

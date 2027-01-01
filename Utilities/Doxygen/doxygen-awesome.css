@@ -353,7 +353,6 @@ a.anchor {
     #top {
         display: flex;
         flex-wrap: wrap;
-        justify-content: space-between;
         align-items: center;
     }
 }
@@ -586,7 +585,7 @@ a.anchor {
 }
 
 /* Doxygen 1.9.5 */
-.left span#MSearchSelect {
+.left span#MSearchSelect, .left span#MSearchSelectExt {
     left: 0;
     user-select: none;
     margin-left: 8px;
@@ -660,7 +659,7 @@ a.anchor {
     color: var(--searchbar-foreground);
 }
 
-#MSearchSelect {
+#MSearchSelect, #MSearchSelectExt {
     top: calc(calc(var(--searchbar-height) / 2) - 11px);
 }
 
@@ -816,7 +815,7 @@ html.dark-mode iframe#MSearchResults {
 }
 
 
-#nav-tree, #top {
+#nav-tree {
     border-right: 1px solid var(--separator-color);
 }
 
@@ -1867,7 +1866,7 @@ dl.reflist dd {
 
 .contents table:not(.memberdecls):not(.mlabels):not(.fieldtable):not(.memname),
 .contents table:not(.memberdecls):not(.mlabels):not(.fieldtable):not(.memname) tbody {
-    /* display: inline-block; */
+    display: inline-block;
     max-width: 100%;
 }
 
@@ -2314,15 +2313,8 @@ hr {
 }
 
 .contents img, .contents .center, .contents center, .contents div.image object {
+    max-width: 100%;
     overflow: auto;
-}
-
-.contents .center, .contents center, .contents div.image object {
-  max-width: 100%;
-}
-
-img {
-  max-width: 100%;
 }
 
 @media screen and (max-width: 767px) {
