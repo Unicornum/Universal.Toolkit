@@ -4,8 +4,13 @@
   max-width: 100%;
 }
 
-.contents img {
+.contents img.PreviewImage {
   max-width: 250px;
+  overflow: clip;
+}
+
+.contents img.modal-content {
+  max-width: 100%;
   overflow: clip;
 }
 
